@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { 
-  Instagram, 
-  Link2, 
-  Unlink, 
-  AlertCircle, 
-  CheckCircle, 
-  Loader2, 
-  Calendar, 
+import {
+  Instagram,
+  Link2,
+  Unlink,
+  AlertCircle,
+  CheckCircle,
+  Loader2,
+  Calendar,
   Shield,
   Key,
   Eye,
@@ -15,8 +15,10 @@ import {
   Webhook,
   Settings,
   TestTube2,
-  Video
+  Video,
+  Music2
 } from "lucide-react";
+import { usePlatformConnection, useDisconnectPlatform, useTogglePlatformEnabled } from "@/hooks/usePlatformConnections";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -69,6 +71,13 @@ export function IntegrationsTab({ influencerId, influencerName }: IntegrationsTa
   const [showToken, setShowToken] = useState(false);
   const [testing, setTesting] = useState(false);
   const [testResults, setTestResults] = useState<any[] | null>(null);
+
+  // TikTok
+  const { data: tiktokConnection, isLoading: tiktokLoading } = usePlatformConnection(influencerId, "tiktok");
+  const disconnectTikTok = useDisconnectPlatform();
+  const toggleTikTokEnabled = useTogglePlatformEnabled();
+  const [tiktokConnecting, setTiktokConnecting] = useState(false);
+  const [tiktokTesting, setTiktokTesting] = useState(false);
   
   // Execution settings
   const [autoExecutionEnabled, setAutoExecutionEnabled] = useState(false);
@@ -363,6 +372,192 @@ export function IntegrationsTab({ influencerId, influencerName }: IntegrationsTa
         </CardContent>
       </Card>
 
+      {/* Section: TikTok Connection */}
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <Music2 className="h-5 w-5 text-pink-500" />
+              TikTok
+            </CardTitle>
+            <CardDescription>
+              {isPtBr
+                ? "Publicação de vídeos, DMs e TikTok Shop"
+                : "Video publishing, DMs and TikTok Shop"
+              }
+            </CardDescription>
+          </div>
+          <Badge
+            variant="outline"
+            className={
+              tiktokConnection?.is_connected
+                ? "bg-green-500/10 text-green-600 border-green-500/30"
+                : "bg-red-500/10 text-red-600 border-red-500/30"
+            }
+          >
+            {tiktokConnection?.is_connected ? (
+              <><CheckCircle className="h-3 w-3 mr-1" />{isPtBr ? "Conectado" : "Connected"}</>
+            ) : (
+              <><Unlink className="h-3 w-3 mr-1" />{isPtBr ? "Desconectado" : "Disconnected"}</>
+            )}
+          </Badge>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {tiktokConnection?.is_connected ? (
+            <>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <Label className="text-xs text-muted-foreground">
+                    {isPtBr ? "Nome de Usuário" : "Username"}
+                  </Label>
+                  <p className="font-medium">@{tiktokConnection.platform_username || "connected"}</p>
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-xs text-muted-foreground">
+                    {isPtBr ? "Plataforma" : "Platform"}
+                  </Label>
+                  <p className="font-medium">TikTok</p>
+                </div>
+              </div>
+
+              <Separator />
+
+              <div className="flex items-center justify-between">
+                <div className="space-y-0.5">
+                  <Label>{isPtBr ? "Publicação Ativa" : "Publishing Active"}</Label>
+                  <p className="text-xs text-muted-foreground">
+                    {isPtBr ? "Permitir publicação automática" : "Allow automatic publishing"}
+                  </p>
+                </div>
+                <Switch
+                  checked={tiktokConnection.is_enabled}
+                  onCheckedChange={() => toggleTikTokEnabled.mutate({
+                    id: tiktokConnection.id,
+                    isEnabled: !tiktokConnection.is_enabled,
+                  })}
+                />
+              </div>
+
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={async () => {
+                    setTiktokTesting(true);
+                    try {
+                      const { data, error } = await supabase.functions.invoke("tiktok-test-connection", {
+                        body: { influencerId },
+                      });
+                      if (error) throw error;
+                      toast.success(isPtBr ? "Conexão TikTok funcionando!" : "TikTok connection working!");
+                    } catch (e: any) {
+                      toast.error(e.message || "Test failed");
+                    } finally {
+                      setTiktokTesting(false);
+                    }
+                  }}
+                  disabled={tiktokTesting}
+                >
+                  {tiktokTesting ? <Loader2 className="h-4 w-4 animate-spin mr-1" /> : <TestTube2 className="h-4 w-4 mr-1" />}
+                  {isPtBr ? "Testar" : "Test"}
+                </Button>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => {
+                    if (confirm(isPtBr ? "Desconectar TikTok?" : "Disconnect TikTok?")) {
+                      disconnectTikTok.mutate(tiktokConnection.id);
+                    }
+                  }}
+                >
+                  <Unlink className="h-4 w-4 mr-1" />
+                  {isPtBr ? "Desconectar" : "Disconnect"}
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="text-center py-6 space-y-3">
+                <div className="mx-auto w-16 h-16 rounded-full bg-pink-500/10 flex items-center justify-center">
+                  <Music2 className="h-8 w-8 text-pink-500" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {isPtBr
+                    ? `Conecte a conta TikTok de ${influencerName} para habilitar publicação`
+                    : `Connect ${influencerName}'s TikTok account to enable publishing`
+                  }
+                </p>
+                <Button
+                  onClick={async () => {
+                    setTiktokConnecting(true);
+                    try {
+                      const { data, error } = await supabase.functions.invoke("tiktok-oauth-start", {
+                        body: { influencerId },
+                      });
+                      if (error) throw error;
+                      if (!data?.authUrl) throw new Error("No auth URL returned");
+
+                      const width = 600;
+                      const height = 700;
+                      const left = window.screenX + (window.outerWidth - width) / 2;
+                      const top = window.screenY + (window.outerHeight - height) / 2;
+                      const popup = window.open(
+                        data.authUrl,
+                        "TikTokOAuth",
+                        `width=${width},height=${height},left=${left},top=${top},scrollbars=yes`
+                      );
+
+                      const handler = (event: MessageEvent) => {
+                        if (event.data?.type === "tiktok-oauth-success") {
+                          toast.success(isPtBr ? "TikTok conectado!" : "TikTok connected!");
+                          window.removeEventListener("message", handler);
+                          popup?.close();
+                          setTiktokConnecting(false);
+                        } else if (event.data?.type === "tiktok-oauth-error") {
+                          toast.error(event.data.error || "OAuth failed");
+                          window.removeEventListener("message", handler);
+                          popup?.close();
+                          setTiktokConnecting(false);
+                        }
+                      };
+                      window.addEventListener("message", handler);
+
+                      const checkClosed = setInterval(() => {
+                        if (popup?.closed) {
+                          clearInterval(checkClosed);
+                          window.removeEventListener("message", handler);
+                          setTiktokConnecting(false);
+                        }
+                      }, 1000);
+                    } catch (e: any) {
+                      toast.error(e.message || "Failed to start OAuth");
+                      setTiktokConnecting(false);
+                    }
+                  }}
+                  disabled={tiktokConnecting}
+                  className="gap-2"
+                >
+                  {tiktokConnecting ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Link2 className="h-4 w-4" />
+                  )}
+                  {isPtBr ? "Conectar TikTok" : "Connect TikTok"}
+                </Button>
+              </div>
+
+              <div className="text-xs text-muted-foreground p-3 bg-muted/30 rounded-lg">
+                <p className="font-medium mb-1">{isPtBr ? "Requisitos:" : "Requirements:"}</p>
+                <ul className="list-disc list-inside space-y-1">
+                  <li>{isPtBr ? "Conta TikTok Business ou Creator" : "TikTok Business or Creator account"}</li>
+                  <li>{isPtBr ? "App TikTok for Developers configurado" : "TikTok for Developers app configured"}</li>
+                </ul>
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
+
       {/* Section: Shareboost Channels */}
       <ShareboostChannelsSection influencerId={influencerId} />
 
@@ -574,27 +769,6 @@ export function IntegrationsTab({ influencerId, influencerName }: IntegrationsTa
         </CardContent>
       </Card>
 
-      {/* Section D: Multi-Platform Connectors */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Video className="h-5 w-5" />
-            {isPtBr ? "Outras Plataformas" : "Other Platforms"}
-          </CardTitle>
-          <CardDescription>
-            {isPtBr 
-              ? "YouTube e TikTok - Publicação multiplataforma" 
-              : "YouTube and TikTok - Multi-platform publishing"
-            }
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <MultiPlatformConnectors 
-            influencerId={influencerId} 
-            influencerName={influencerName} 
-          />
-        </CardContent>
-      </Card>
       {/* Disconnect Dialog */}
       <AlertDialog open={showDisconnectDialog} onOpenChange={setShowDisconnectDialog}>
         <AlertDialogContent>
