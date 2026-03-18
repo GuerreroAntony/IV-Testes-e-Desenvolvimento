@@ -1,0 +1,2 @@
+UPDATE public.influencers SET language = 'pt-BR' WHERE id = '980cd02e-54aa-4de1-aedb-f51b601bd56c';
+UPDATE public.personas SET language = 'pt-BR' WHERE influencer_id = '980cd02e-54aa-4de1-aedb-f51b601bd56c';

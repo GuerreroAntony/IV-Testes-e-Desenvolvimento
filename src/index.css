@@ -1,0 +1,317 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 16% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 16% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 16% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 220 16% 6%;
+
+    --secondary: 220 14% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 14% 16%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 220 14% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 14% 16%;
+    --input: 220 14% 18%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.625rem;
+
+    /* Custom semantic colors */
+    --success: 160 84% 39%;
+    --success-foreground: 220 16% 6%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 16% 6%;
+    --info: 217 91% 60%;
+    --info-foreground: 210 40% 98%;
+
+    /* Switch colors (admin toggles) */
+    --switch-on: var(--success);
+    --switch-off: 220 16% 0%;
+
+    /* Niche colors - Original 5 */
+    --niche-food: 24 95% 53%;
+    --niche-fitness: 142 76% 36%;
+    --niche-parenthood: 330 81% 60%;
+    --niche-fashion: 280 87% 65%;
+    --niche-lifestyle: 199 89% 48%;
+    
+    /* Niche colors - New 10 */
+    --niche-beauty: 340 82% 52%;
+    --niche-travel: 210 85% 52%;
+    --niche-tech: 230 75% 55%;
+    --niche-education: 45 90% 48%;
+    --niche-business: 220 65% 45%;
+    --niche-finance: 165 70% 40%;
+    --niche-gaming: 270 80% 55%;
+    --niche-humor: 35 95% 55%;
+    --niche-wellness: 175 70% 45%;
+    --niche-pets: 15 85% 50%;
+    --niche-religion: 45 60% 55%;
+
+    /* Status colors */
+    --status-active: 160 84% 39%;
+    --status-paused: 38 92% 50%;
+    --status-draft: 215 20% 55%;
+    --status-scheduled: 217 91% 60%;
+    --status-published: 160 84% 39%;
+    --status-failed: 0 84% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(180 76% 35%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220 16% 10%) 0%, hsl(220 16% 8%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(160 84% 39% / 0.15) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(220 16% 0% / 0.5);
+    --shadow-md: 0 4px 6px -1px hsl(220 16% 0% / 0.5), 0 2px 4px -2px hsl(220 16% 0% / 0.5);
+    --shadow-lg: 0 10px 15px -3px hsl(220 16% 0% / 0.5), 0 4px 6px -4px hsl(220 16% 0% / 0.5);
+    --shadow-glow: 0 0 20px hsl(160 84% 39% / 0.3);
+
+    --sidebar-background: 220 16% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 220 16% 6%;
+    --sidebar-accent: 220 14% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 14% 14%;
+    --sidebar-ring: 160 84% 39%;
+  }
+
+  .dark {
+    --background: 220 16% 6%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-lg;
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .niche-badge-food {
+    @apply bg-[hsl(var(--niche-food))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-fitness {
+    @apply bg-[hsl(var(--niche-fitness))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-parenthood {
+    @apply bg-[hsl(var(--niche-parenthood))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-fashion {
+    @apply bg-[hsl(var(--niche-fashion))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-lifestyle {
+    @apply bg-[hsl(var(--niche-lifestyle))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-beauty {
+    @apply bg-[hsl(var(--niche-beauty))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-travel {
+    @apply bg-[hsl(var(--niche-travel))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-tech {
+    @apply bg-[hsl(var(--niche-tech))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-education {
+    @apply bg-[hsl(var(--niche-education))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-business {
+    @apply bg-[hsl(var(--niche-business))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-finance {
+    @apply bg-[hsl(var(--niche-finance))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-gaming {
+    @apply bg-[hsl(var(--niche-gaming))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-humor {
+    @apply bg-[hsl(var(--niche-humor))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-wellness {
+    @apply bg-[hsl(var(--niche-wellness))] text-[hsl(var(--primary-foreground))];
+  }
+
+  .niche-badge-pets {
+    @apply bg-[hsl(var(--niche-pets))] text-[hsl(var(--primary-foreground))];
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulseSubtle 2s ease-in-out infinite;
+  }
+
+  /* Marquee animations for LiveContentWall */
+  .animate-marquee-left {
+    animation: marquee-left linear infinite;
+  }
+
+  .animate-marquee-right {
+    animation: marquee-right linear infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseSubtle {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes marquee-left {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-right {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* Hide ALL native video controls globally — ultra-aggressive for iOS + Chrome + Safari */
+video::-webkit-media-controls,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-container,
+video::-webkit-media-controls-current-time-display,
+video::-webkit-media-controls-time-remaining-display,
+video::-webkit-media-controls-timeline,
+video::-webkit-media-controls-volume-slider,
+video::-webkit-media-controls-mute-button,
+video::-webkit-media-controls-fullscreen-button,
+video::-webkit-media-controls-toggle-closed-captions-button,
+video::-internal-media-controls-overlay-cast-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  position: absolute !important;
+  overflow: hidden !important;
+}
+
+video {
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Read-only mode for sales users on view-only pages */
+.read-only-content button:not([data-sidebar-trigger]):not([data-nav]),
+.read-only-content [role="switch"],
+.read-only-content input[type="file"],
+.read-only-content [data-action] {
+  pointer-events: none !important;
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+}
+
+/* Keep non-action elements clickable (tabs, selects for filtering, search) */
+.read-only-content [role="tab"],
+.read-only-content [role="tablist"] button,
+.read-only-content input[type="text"],
+.read-only-content input[type="search"],
+.read-only-content [data-radix-collection-item] {
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+}

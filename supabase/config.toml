@@ -1,0 +1,225 @@
+project_id = "xsnctpdzlffqhvzauxnf"
+
+[functions.generate-persona]
+verify_jwt = false
+
+[functions.generate-content]
+verify_jwt = false
+
+[functions.auto-schedule]
+verify_jwt = false
+
+[functions.daily-runner]
+verify_jwt = false
+
+[functions.process-visual-queue]
+verify_jwt = false
+
+[functions.daily-master-runner]
+verify_jwt = false
+
+[functions.generate-profile-photo]
+verify_jwt = false
+
+[functions.visual-backfill]
+verify_jwt = false
+
+[functions.build-identity-pack]
+verify_jwt = false
+
+[functions.auth-gate]
+verify_jwt = false
+
+[functions.visual-queue-worker]
+verify_jwt = false
+
+[functions.visual-queue-watchdog]
+verify_jwt = false
+
+[functions.instagram-oauth-start]
+verify_jwt = false
+
+[functions.instagram-oauth-callback]
+verify_jwt = false
+
+[functions.instagram-publisher-worker]
+verify_jwt = false
+
+[functions.birthday-content-runner]
+verify_jwt = false
+
+[functions.generate-intent]
+verify_jwt = false
+
+[functions.adjust-persona]
+verify_jwt = false
+
+[functions.generate-campaign]
+verify_jwt = false
+
+[functions.approve-campaign]
+verify_jwt = false
+
+[functions.delete-influencer]
+verify_jwt = false
+
+[functions.archive-influencer]
+verify_jwt = false
+
+[functions.create-brand-user]
+verify_jwt = false
+
+[functions.generate-visual-identity]
+verify_jwt = false
+
+[functions.instagram-test-connection]
+verify_jwt = false
+
+[functions.generate-reel-video]
+verify_jwt = false
+
+[functions.generate-content-plan]
+verify_jwt = false
+
+[functions.generate-reel-with-voice]
+verify_jwt = false
+
+[functions.generate-video-short]
+verify_jwt = false
+
+[functions.b2c-campaign-rollout]
+verify_jwt = false
+
+[functions.seed-sim-metrics]
+verify_jwt = false
+
+[functions.tick-sim-metrics]
+verify_jwt = false
+
+[functions.angelica-daily-job]
+verify_jwt = false
+
+[functions.regenerate-texts-batch]
+verify_jwt = false
+
+[functions.generate-user-influencer-persona]
+verify_jwt = false
+
+[functions.cleanup-owner-content]
+verify_jwt = false
+
+[functions.seed-demo-users]
+verify_jwt = false
+
+[functions.elevenlabs-tts]
+verify_jwt = false
+
+[functions.elevenlabs-voices]
+verify_jwt = false
+
+[functions.elevenlabs-create-voice]
+verify_jwt = false
+
+[functions.merge-video-audio]
+verify_jwt = false
+
+[functions.admin-create-user]
+verify_jwt = false
+
+[functions.admin-delete-user]
+verify_jwt = false
+
+[functions.admin-users]
+verify_jwt = false
+
+[functions.admin-influencers]
+verify_jwt = false
+
+[functions.admin-assign-owner]
+verify_jwt = false
+
+[functions.admin-update-influencer-visibility]
+verify_jwt = false
+
+[functions.heygen-generate-reel]
+verify_jwt = false
+
+[functions.heygen-test-connection]
+verify_jwt = false
+
+[functions.heygen-train-avatar]
+verify_jwt = false
+
+[functions.heygen-check-training]
+verify_jwt = false
+
+[functions.heygen-get-prompts]
+verify_jwt = false
+
+[functions.heygen-update-prompt]
+verify_jwt = false
+
+[functions.test-video-pipeline]
+verify_jwt = false
+
+[functions.test-heygen-pipeline]
+verify_jwt = false
+
+[functions.admin-update-influencer-status]
+verify_jwt = false
+
+[functions.generate-internal-campaign-preview]
+verify_jwt = false
+
+[functions.approve-internal-campaign-asset]
+verify_jwt = false
+
+[functions.generate-agency-creative]
+verify_jwt = false
+
+[functions.generate-daily-tasks]
+verify_jwt = false
+
+[functions.simulate-influencer-decision]
+verify_jwt = false
+
+[functions.posting-queue]
+verify_jwt = false
+
+[functions.shareboost-manager]
+verify_jwt = false
+
+[functions.shareboost-publish]
+verify_jwt = false
+
+[functions.shareboost-dispatcher]
+verify_jwt = false
+
+[functions.shareboost-poll-status]
+verify_jwt = false
+
+[functions.shareboost-scheduler]
+verify_jwt = false
+
+[functions.shareboost-probe-analytics]
+verify_jwt = false
+
+[functions.shareboost-sync-analytics]
+verify_jwt = false
+
+[functions.heygen-poll-jobs]
+verify_jwt = false
+
+[functions.veo-generate-cinematic-video]
+verify_jwt = false
+
+[functions.veo-poll-jobs]
+verify_jwt = false
+
+[functions.suggest-video-prompt]
+verify_jwt = false
+
+
+[functions.process-influencer-interview]
+verify_jwt = false
+

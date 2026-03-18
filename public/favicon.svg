@@ -1,0 +1,76 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="hsl(200, 80%, 60%)" />
+      <stop offset="25%" stop-color="hsl(280, 80%, 70%)" />
+      <stop offset="50%" stop-color="hsl(320, 80%, 70%)" />
+      <stop offset="75%" stop-color="hsl(40, 80%, 65%)" />
+      <stop offset="100%" stop-color="hsl(80, 70%, 60%)" />
+    </linearGradient>
+    <linearGradient id="innerGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="hsl(180, 70%, 50%)" />
+      <stop offset="50%" stop-color="hsl(160, 84%, 39%)" />
+      <stop offset="100%" stop-color="hsl(80, 70%, 55%)" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Speech bubble outline -->
+  <path
+    d="M12 8C9.79086 8 8 9.79086 8 12V42C8 44.2091 9.79086 46 12 46H18L24 54L30 46H52C54.2091 46 56 44.2091 56 42V12C56 9.79086 54.2091 8 52 8H12Z"
+    stroke="url(#logoGradient)"
+    stroke-width="2.5"
+    fill="none"
+  />
+  
+  <!-- Central chip/processor -->
+  <rect
+    x="26"
+    y="22"
+    width="12"
+    height="12"
+    rx="2"
+    fill="url(#innerGradient)"
+  />
+  
+  <!-- Circuit traces - top -->
+  <path
+    d="M32 22V16M32 16L28 12M32 16L36 12"
+    stroke="url(#logoGradient)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  
+  <!-- Circuit traces - left -->
+  <path
+    d="M26 28H20M20 28L16 24M20 28L16 32"
+    stroke="url(#logoGradient)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  
+  <!-- Circuit traces - right -->
+  <path
+    d="M38 28H44M44 28L48 24M44 28L48 32"
+    stroke="url(#logoGradient)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  
+  <!-- Circuit traces - bottom -->
+  <path
+    d="M32 34V38M28 34V40M36 34V40"
+    stroke="url(#logoGradient)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  
+  <!-- Connection dots -->
+  <circle cx="28" cy="12" r="2" fill="url(#logoGradient)" />
+  <circle cx="36" cy="12" r="2" fill="url(#logoGradient)" />
+  <circle cx="16" cy="24" r="2" fill="url(#logoGradient)" />
+  <circle cx="16" cy="32" r="2" fill="url(#logoGradient)" />
+  <circle cx="48" cy="24" r="2" fill="url(#logoGradient)" />
+  <circle cx="48" cy="32" r="2" fill="url(#logoGradient)" />
+  <circle cx="28" cy="40" r="2" fill="url(#logoGradient)" />
+  <circle cx="36" cy="40" r="2" fill="url(#logoGradient)" />
+</svg>

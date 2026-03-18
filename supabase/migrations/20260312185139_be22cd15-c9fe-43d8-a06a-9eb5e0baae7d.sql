@@ -1,0 +1,1 @@
+ALTER TABLE public.influencer_assets ADD COLUMN IF NOT EXISTS descricao text;
